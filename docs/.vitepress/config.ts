@@ -442,7 +442,9 @@ export default defineConfig({
     },
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright © 2026 Rodrigo Arenas',
+      copyright:
+        'Copyright © 2026 <a href="https://www.rodrigo-arenas.com/">Rodrigo Arenas</a> · ' +
+        '<a href="https://www.rodrigo-arenas.com/en/projects/scikit-link/">About this project</a>',
     },
   },
 
