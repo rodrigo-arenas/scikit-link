@@ -15,6 +15,7 @@ __all__ = [
     "CALLBACK_FRAME_PREFIXES",
     "HAS_CALLBACKS",
     "CallbackSupportMixin",
+    "FitCallback",
     "callback_metadata",
     "with_callbacks",
 ]
@@ -26,7 +27,7 @@ __all__ = [
 # 1.8 it does nothing. Remove the fallback when the minimum is 1.9.
 try:
     import sklearn.callback
-    from sklearn.callback import CallbackSupportMixin
+    from sklearn.callback import CallbackSupportMixin, FitCallback
     from sklearn.callback import with_callbacks as sklearn_with_callbacks
 
     HAS_CALLBACKS = True
@@ -55,6 +56,9 @@ except ImportError:  # scikit-learn 1.8
 
         def call_on_fit_task_end(self, **kwargs: Any) -> bool:
             return False
+
+    class FitCallback:  # type: ignore[no-redef]
+        """Base of the callbacks, which no estimator calls without callbacks."""
 
     class CallbackSupportMixin:  # type: ignore[no-redef]
         """Callback protocol of the estimators, without callbacks."""

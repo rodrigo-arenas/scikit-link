@@ -12,6 +12,7 @@ from typing import Any, Literal
 
 import numpy as np
 
+from sklink._compat import FitCallback
 from sklink.plotting._display import Display, Figure
 from sklink.plotting._environment import notebook_kind
 from sklink.plotting._forest import (
@@ -69,7 +70,7 @@ def _seconds(value: float) -> str:
     return f"{hours} h {minutes:02d} min"
 
 
-class LiveFit(Display):
+class LiveFit(Display, FitCallback):  # type: ignore[misc]
     """Draw the progress of ``fit`` while it runs, and the model when it ends.
 
     A callback for the experimental callbacks of scikit-learn 1.9 or later:

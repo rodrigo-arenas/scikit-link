@@ -25,6 +25,9 @@ from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import Pipeline
 
 from sklink import detach
+
+# scikit-learn 1.10 accepts only subclasses of FitCallback as callbacks.
+from sklink._compat import FitCallback  # noqa: PLC2701
 from sklink.datasets import make_relational_classification
 from sklink.ensemble import (
     RelationalRandomForestClassifier,
@@ -45,7 +48,7 @@ ENTITY = {"entity": "customers", "key": 0}
 ESTIMATORS = (RelationalDecisionTreeClassifier, RelationalRandomForestRegressor)
 
 
-class Recorder:
+class Recorder(FitCallback):
     """Keep every hook call: (hook, estimator, task name, task id, metadata)."""
 
     def __init__(self):
