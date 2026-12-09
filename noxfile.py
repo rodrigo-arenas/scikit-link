@@ -159,7 +159,8 @@ def tests_min(session: nox.Session) -> None:
 
 @nox.session(python=PYTHONS[-1])
 def tests_nightly(session: nox.Session) -> None:
-    """Contract suite against the development version of scikit-learn."""
+    """Contract suite and the callback of the live figure against the development
+    version of scikit-learn."""
     sync(session, "test", extras=True)
     session.run_install(
         "uv",
@@ -172,7 +173,12 @@ def tests_nightly(session: nox.Session) -> None:
         f"--python={session.virtualenv.location}",
     )
     session.run("python", "-c", "import sklearn; print(sklearn.__version__)")
-    session.run("pytest", "tests/contract", *session.posargs)
+    session.run(
+        "pytest",
+        "tests/contract",
+        "tests/integration/test_plotting_fit.py",
+        *session.posargs,
+    )
 
 
 @nox.session(python=MIN_PYTHON)

@@ -23,6 +23,8 @@ from sklearn.model_selection import KFold, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
 
+# scikit-learn 1.10 accepts only subclasses of FitCallback as callbacks.
+from sklink._compat import FitCallback  # noqa: PLC2701
 from sklink.datasets import load_shop, make_relational_classification
 from sklink.ensemble import (
     RelationalGradientBoostingClassifier,
@@ -635,7 +637,7 @@ def test_cutoff_split_errors(panel):
 
 
 # -- LiveFit ----------------------------------------------------------------------
-class _Stop:
+class _Stop(FitCallback):
     """A callback that asks to stop after ``n`` trees."""
 
     def __init__(self, n):
