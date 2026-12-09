@@ -56,6 +56,28 @@ For what changed in each version, see the [release notes](https://scikit-link.ro
   `GridSearchCV`, ensembles and threshold tuning work as usual, and
   `RelationalFeaturizer` feeds any scikit-learn model, XGBoost or LightGBM.
 
+## Results on RelBench
+
+On seven [RelBench](https://relbench.stanford.edu/) classification tasks,
+`RelationalFeaturizer` with a tuned LightGBM, fitted on a CPU, adds 11 ROC AUC
+points on average over LightGBM on the entity table alone, and lands within
+3.1 points of the published RDL graph neural network on every task.
+
+| Task (ROC AUC, test) | LightGBM, entity table | scikit-link + LightGBM | RDL, GNN |
+|---|---|---|---|
+| rel-f1 driver-top3 | 0.739 | **0.874** | 0.755 |
+| rel-stack user-engagement | 0.634 | 0.905 | **0.906** |
+| rel-trial study-outcome | **0.701** | 0.693 | 0.686 |
+| rel-hm user-churn | 0.552 | 0.691 | **0.699** |
+| rel-amazon user-churn | 0.522 | 0.673 | **0.704** |
+
+The LightGBM and RDL columns are the scores reported in the RelBench paper.
+scikit-link scores are the mean of 5 seeds on the official splits, trained on
+the training table only. The [benchmarks page](https://scikit-link.rodrigo-arenas.com/benchmarks)
+has every task, including where scikit-link loses, and the
+[write-up](https://scikit-link.rodrigo-arenas.com/blog/gradient-boosting-vs-gnn-relbench)
+compares it with newer graph models too.
+
 ## Install
 
 scikit-link requires Python 3.12 or later. Install it from PyPI:
