@@ -18,7 +18,7 @@ from sklearn.utils.validation import (
 )
 
 from sklink._base import RelationalMixin, encode_labels
-from sklink._compat import CallbackSupportMixin, with_callbacks
+from sklink._compat import CallbackSupportMixin, callback_metadata, with_callbacks
 from sklink._config import get_config
 from sklink._numba import use_numba
 from sklink.database import Database
@@ -1162,7 +1162,7 @@ def begin_fit_task(
 ) -> Any:
     """Open the root ``fit`` task of the callbacks and return its context."""
     context = estimator._init_callback_context(max_subtasks=max_subtasks)
-    metadata = None if sample_weight is None else {"sample_weight": sample_weight}
+    metadata = callback_metadata(estimator, sample_weight, "on_fit_task_begin")
     context.call_on_fit_task_begin(estimator=estimator, X=X, y=y, metadata=metadata)
     return context
 
@@ -1171,7 +1171,7 @@ def end_fit_task(
     estimator: Any, context: Any, X: Any, y: Any, sample_weight: Any
 ) -> None:
     """Close the root ``fit`` task; the estimator is then fitted as it is."""
-    metadata = None if sample_weight is None else {"sample_weight": sample_weight}
+    metadata = callback_metadata(estimator, sample_weight, "on_fit_task_end")
     context.call_on_fit_task_end(
         estimator=estimator,
         X=X,

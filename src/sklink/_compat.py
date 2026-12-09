@@ -8,10 +8,14 @@ import os
 from collections.abc import Callable
 from typing import Any, cast
 
+from sklearn import get_config
+from sklearn.utils.metadata_routing import MetadataRouter
+
 __all__ = [
     "CALLBACK_FRAME_PREFIXES",
     "HAS_CALLBACKS",
     "CallbackSupportMixin",
+    "callback_metadata",
     "with_callbacks",
 ]
 
@@ -61,3 +65,22 @@ except ImportError:  # scikit-learn 1.8
     def with_callbacks[F: Callable[..., Any]](method: F) -> F:
         """Return ``method`` unchanged: there are no callbacks to tear down."""
         return method
+
+
+def callback_metadata(estimator: Any, sample_weight: Any, hook: str) -> Any:
+    """Return the training metadata that ``hook`` of the callbacks receives.
+
+    From scikit-learn 1.10, with metadata routing enabled, the callbacks are a
+    routing child of the estimator and receive only the metadata they request.
+    Before 1.10 they receive all of it. Remove that branch when the minimum is 1.10.
+    """
+    if sample_weight is None:
+        return None
+    metadata = {"sample_weight": sample_weight}
+    if not get_config()["enable_metadata_routing"]:
+        return metadata
+    routing = estimator.get_metadata_routing()
+    if not isinstance(routing, MetadataRouter):
+        return metadata
+    routed = routing.route_params(params=metadata, caller="fit")
+    return routed["callback"][hook] if "callback" in routed else metadata
