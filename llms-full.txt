@@ -187,9 +187,8 @@ print(export_text(tree.fit(X, shop.y)))
 ---
 url: /compare/featuretools.md
 description: >-
-  scikit-link as a Featuretools alternative: relational features fitted in each
-  cross-validation fold, learned conditions, and models that read related
-  tables.
+  Featuretools is no longer maintained. scikit-link computes relational features
+  in each cross-validation fold, measured against DFS on the same splits.
 ---
 
 # A Featuretools alternative for scikit-learn
@@ -205,6 +204,40 @@ transformations stacked along the relationships of an `EntitySet`. scikit-link
 keeps that idea and changes where it runs: inside the estimator, so that
 `Pipeline`, `GridSearchCV` and `cross_val_score` handle it like any other
 step.
+
+## Featuretools is no longer maintained {#maintenance}
+
+The [alteryx/featuretools](https://github.com/alteryx/featuretools)
+repository was archived after a "no longer maintained" notice was committed
+on 2026-12-08. Its last release, 1.31.0, came out on 2024-05-14, and it
+does not run with pandas 3: with pandas 3.1.2, `EntitySet.add_dataframe`
+raises a Woodwork error. The package still had 127,758 downloads in the
+month before the notice ([pypistats](https://pypistats.org/packages/featuretools)).
+Both facts were checked on 2026-12-09 with the GitHub and pypistats APIs.
+
+## Measured on the same splits {#benchmark}
+
+The benchmark harness runs Featuretools Deep Feature Synthesis (depth 2,
+default primitives, `where` over the five most frequent values) and
+`RelationalFeaturizer` with its defaults. Both feed the same LightGBM search
+on RelBench's official rel-f1 splits, with five seeds. Both ran on one
+machine, so the fit times and memory below compare with each other. Times
+include feature computation. Memory is the peak resident memory over the fit
+and the prediction, above its level at the start of each split; it is a lower
+bound.
+
+On all three tasks, `RelationalFeaturizer` scores better: ROC AUC 0.882
+against 0.792 on driver-top3 and 0.716 against 0.682 on driver-dnf, and a
+mean absolute error of 4.046 against 4.400 on driver-position. Its pipeline
+fitted in 7.4, 7.6 and 4.4 seconds, against 37 seconds, 3.5 minutes and 2.0
+minutes for DFS. The DFS fit time includes building its `EntitySet` (about
+0.4 s on these tables), while scikit-link's `Database` (about 0.3 s) is
+built once before the timer; counting both the same way changes the
+driver-top3 ratio from 5.1 to about 4.8 times. DFS builds fewer features
+(183 against about 700) and its peak memory is 1.6 to 2.5 times lower. Open **How
+this run was made** under each board for the versions, the hardware and the
+protocol. PKDD'99 and Home Credit are not in this comparison yet: their data
+needs a database login or a Kaggle account.
 
 ## Side by side
 
@@ -293,6 +326,17 @@ prediction, the median of the training labels, shows how much of the error
 comes from that drift: a model that learns the older level can score worse
 than it. Open **How this run was made** under each board for its protocol.
 
+## Featuretools Deep Feature Synthesis on the same splits {#featuretools}
+
+These boards compare Featuretools DFS with `RelationalFeaturizer`, both
+followed by the same LightGBM search. The two methods ran one after the
+other on one machine, so their fit times, peak memory and feature counts
+compare, except that the DFS fit time includes building its `EntitySet`
+(about 0.4 s) while scikit-link's `Database` (about 0.3 s) is built before
+the timer. Their result files are in `benchmarks/results/featuretools/`;
+scikit-link scores can differ slightly from the boards above, which ran on
+another machine with the same time-limited search.
+
 ## Published RelBench reference scores {#current-published-results-on-relbench}
 
 The LightGBM, RDL and RelGNN scores below come from the RelBench and RelGNN
@@ -311,7 +355,7 @@ the KumoRFM-2 paper](https://arxiv.org/html/2604.12596).
 |---|---|
 | Entity table + GBDT | Uses the main table as a baseline for measuring the value of related tables |
 | Manual features + GBDT | Uses task-specific aggregations based on public solutions and published recipes, where available |
-| Deep Feature Synthesis + GBDT | The harness implements depth-2 Featuretools features in the `dfs_*` methods. These require a separate pandas 2 environment. See the [DFS setup](https://github.com/rodrigo-arenas/scikit-link/tree/main/benchmarks#dfs-featuretools) |
+| Deep Feature Synthesis + GBDT | Depth-2 Featuretools features in the `dfs_*` methods, [published above](#featuretools) for rel-f1. They require a separate pandas 2 environment. See the [DFS setup](https://github.com/rodrigo-arenas/scikit-link/tree/main/benchmarks#dfs-featuretools) |
 | AutoML (planned) | AutoGluon Tabular on the manual features, and TabPFN on small datasets |
 | Simple baseline | A constant prediction, such as the median of the training labels for a regression task |
 | Published results | Scores reported by papers and leaderboards on the same official RelBench splits, marked *reported* and not run by us |
@@ -1384,8 +1428,17 @@ to try it.
 | Learns conditions inside aggregations | Yes | No | No | No |
 | Native relational trees and forests | Yes | No | No | No |
 | Windows and macOS without Docker | Yes | Yes | No | Yes |
+| PyPI release in the 12 months to 2026-12-09 | Yes | No | No | Yes |
 
 ## Featuretools
+
+Featuretools is no longer maintained: its repository was archived after a
+notice committed on 2026-12-08, and its last release, 1.31.0, dates from
+2024-05-14. The [Featuretools comparison](./featuretools#maintenance) cites
+the sources and shows DFS and scikit-link measured on the same splits.
+Latest PyPI releases on 2026-12-09: scikit-link 0.2.0 (2026-11-30), skrub
+0.12.0 (2026-11-24), getML 1.5.1 (2025-05-16) and Featuretools 1.31.0
+(2024-05-14).
 
 Featuretools uses Deep Feature Synthesis to compose aggregations and
 transformations as it follows relationships. It provides a catalog of

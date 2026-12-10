@@ -12,7 +12,7 @@ scikit-link (import sklink) is an open-source Python library, MIT licensed, for 
 ## Site
 
 - [8 relational feature recipes for Python](/blog/relational-feature-recipes.md): Copyable Python recipes for multi-table features: counts, aggregates per category, multi-hop paths, catalog control, short names and a tree that picks features.
-- [A Featuretools alternative for scikit-learn pipelines](/compare/featuretools.md): scikit-link as a Featuretools alternative: relational features fitted in each cross-validation fold, learned conditions, and models that read related tables.
+- [A Featuretools alternative for scikit-learn pipelines](/compare/featuretools.md): Featuretools is no longer maintained. scikit-link computes relational features in each cross-validation fold, measured against DFS on the same splits.
 - [Benchmarks against flattened-table pipelines](/benchmarks.md): How scikit-link compares with gradient boosting on flattened tables and published RelBench results: datasets, baselines, splits and tuning budgets.
 - [Blog](/blog.md): Tutorials, design notes and benchmarks on machine learning with multiple related tables in Python, from the scikit-link project.
 - [Data leakage in multi-table features, and how to avoid it](/blog/leakage-multi-table-features.md): Why aggregating child tables leaks future data into a model, how to measure it with temporal cross-validation, and how per-sample cutoffs prevent it.

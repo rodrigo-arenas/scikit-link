@@ -23,8 +23,17 @@ to try it.
 | Learns conditions inside aggregations | Yes | No | No | No |
 | Native relational trees and forests | Yes | No | No | No |
 | Windows and macOS without Docker | Yes | Yes | No | Yes |
+| PyPI release in the 12 months to 2026-12-09 | Yes | No | No | Yes |
 
 ## Featuretools
+
+Featuretools is no longer maintained: its repository was archived after a
+notice committed on 2026-12-08, and its last release, 1.31.0, dates from
+2024-05-14. The [Featuretools comparison](./featuretools#maintenance) cites
+the sources and shows DFS and scikit-link measured on the same splits.
+Latest PyPI releases on 2026-12-09: scikit-link 0.2.0 (2026-11-30), skrub
+0.12.0 (2026-11-24), getML 1.5.1 (2025-05-16) and Featuretools 1.31.0
+(2024-05-14).
 
 Featuretools uses Deep Feature Synthesis to compose aggregations and
 transformations as it follows relationships. It provides a catalog of

@@ -17,6 +17,17 @@ prediction, the median of the training labels, shows how much of the error
 comes from that drift: a model that learns the older level can score worse
 than it. Open **How this run was made** under each board for its protocol.
 
+## Featuretools Deep Feature Synthesis on the same splits {#featuretools}
+
+These boards compare Featuretools DFS with `RelationalFeaturizer`, both
+followed by the same LightGBM search. The two methods ran one after the
+other on one machine, so their fit times, peak memory and feature counts
+compare, except that the DFS fit time includes building its `EntitySet`
+(about 0.4 s) while scikit-link's `Database` (about 0.3 s) is built before
+the timer. Their result files are in `benchmarks/results/featuretools/`;
+scikit-link scores can differ slightly from the boards above, which ran on
+another machine with the same time-limited search.
+
 ## Published RelBench reference scores {#current-published-results-on-relbench}
 
 The LightGBM, RDL and RelGNN scores below come from the RelBench and RelGNN
@@ -35,7 +46,7 @@ the KumoRFM-2 paper](https://arxiv.org/html/2604.12596).
 |---|---|
 | Entity table + GBDT | Uses the main table as a baseline for measuring the value of related tables |
 | Manual features + GBDT | Uses task-specific aggregations based on public solutions and published recipes, where available |
-| Deep Feature Synthesis + GBDT | The harness implements depth-2 Featuretools features in the `dfs_*` methods. These require a separate pandas 2 environment. See the [DFS setup](https://github.com/rodrigo-arenas/scikit-link/tree/main/benchmarks#dfs-featuretools) |
+| Deep Feature Synthesis + GBDT | Depth-2 Featuretools features in the `dfs_*` methods, [published above](#featuretools) for rel-f1. They require a separate pandas 2 environment. See the [DFS setup](https://github.com/rodrigo-arenas/scikit-link/tree/main/benchmarks#dfs-featuretools) |
 | AutoML (planned) | AutoGluon Tabular on the manual features, and TabPFN on small datasets |
 | Simple baseline | A constant prediction, such as the median of the training labels for a regression task |
 | Published results | Scores reported by papers and leaderboards on the same official RelBench splits, marked *reported* and not run by us |
