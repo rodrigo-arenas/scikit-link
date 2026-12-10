@@ -27,7 +27,8 @@ step.
 The [alteryx/featuretools](https://github.com/alteryx/featuretools)
 repository was archived after a "no longer maintained" notice was committed
 on 2026-12-08. Its last release, 1.31.0, came out on 2024-05-14, and it
-does not run with pandas 3. The package still had 127,758 downloads in the
+does not run with pandas 3: with pandas 3.1.2, `EntitySet.add_dataframe`
+raises a Woodwork error. The package still had 127,758 downloads in the
 month before the notice ([pypistats](https://pypistats.org/packages/featuretools)).
 Both facts were checked on 2026-12-09 with the GitHub and pypistats APIs.
 

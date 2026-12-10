@@ -221,7 +221,7 @@ in the [plotting reference](https://scikit-link.rodrigo-arenas.com/stable/api/sk
 | Learns conditions inside aggregations | Yes | No | No | No |
 | Native trees, forests and gradient boosting on related tables | Yes | No | No | No |
 | Install on Windows and macOS without Docker | Yes | Yes | No | Yes |
-| Maintained (not archived) on 2026-12-09 | Yes | No | Yes | Yes |
+| Latest PyPI release, checked 2026-12-09 | 2026-11-30 | 2024-05-14 (archived) | 2025-05-16 | 2026-11-24 |
 
 skrub and scikit-link are meant to work together. The
 [comparison page](https://scikit-link.rodrigo-arenas.com/compare/) explains when

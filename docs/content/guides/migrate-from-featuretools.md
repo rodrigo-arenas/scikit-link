@@ -12,7 +12,7 @@ pipeline, and pass the rows you want to predict as `X`.**
 ::: warning Featuretools is no longer maintained
 The [Featuretools repository](https://github.com/alteryx/featuretools) was
 archived after a "no longer maintained" notice on 2026-12-08 (checked on
-2026-12-09). Its last release, 1.31.0, does not run with pandas 3. On
+2026-12-09). Its last release, 1.31.0, fails with pandas 3 (checked with pandas 3.1.2). On
 RelBench rel-f1, measured on the same splits with the same LightGBM search,
 `RelationalFeaturizer` reached 0.882 ROC AUC on driver-top3 against 0.792
 for Featuretools DFS, and fitted in 7.4 seconds against 37; DFS used fewer
