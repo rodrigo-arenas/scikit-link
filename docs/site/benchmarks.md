@@ -29,7 +29,9 @@ than it. Open **How this run was made** under each board for its protocol.
 These boards compare Featuretools DFS with `RelationalFeaturizer`, both
 followed by the same LightGBM search. The two methods ran one after the
 other on one machine, so their fit times, peak memory and feature counts
-compare. Their result files are in `benchmarks/results/featuretools/`;
+compare, except that the DFS fit time includes building its `EntitySet`
+(about 0.4 s) while scikit-link's `Database` (about 0.3 s) is built before
+the timer. Their result files are in `benchmarks/results/featuretools/`;
 scikit-link scores can differ slightly from the boards above, which ran on
 another machine with the same time-limited search.
 

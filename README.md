@@ -24,7 +24,7 @@ scikit-learn pipelines and cross-validation.
 **Coming from Featuretools?** Featuretools was archived as no longer maintained on
 2026-12-08. On RelBench rel-f1 driver-top3, with the same splits and the same
 LightGBM search, `RelationalFeaturizer` scored 0.882 ROC AUC against 0.792 for
-Featuretools DFS and fitted 5 times faster
+Featuretools DFS, and fitted in 7.4 seconds against 37
 ([measured comparison](https://scikit-link.rodrigo-arenas.com/compare/featuretools#benchmark),
 [migration guide](https://scikit-link.rodrigo-arenas.com/stable/guides/migrate-from-featuretools)).
 

@@ -15,8 +15,8 @@ archived after a "no longer maintained" notice on 2026-12-08 (checked on
 2026-12-09). Its last release, 1.31.0, does not run with pandas 3. On
 RelBench rel-f1, measured on the same splits with the same LightGBM search,
 `RelationalFeaturizer` reached 0.882 ROC AUC on driver-top3 against 0.792
-for Featuretools DFS, and fitted 5 times faster; DFS used fewer features and
-less memory. See [all three tasks](https://scikit-link.rodrigo-arenas.com/compare/featuretools#benchmark).
+for Featuretools DFS, and fitted in 7.4 seconds against 37; DFS used fewer
+features and less memory. See [all three tasks](https://scikit-link.rodrigo-arenas.com/compare/featuretools#benchmark).
 :::
 
 Move one prediction task first. Keep its training and test split fixed, rebuild
