@@ -47,6 +47,16 @@ uv run --no-project --with-editable . --with "pandas>=2.2,<3" --with "featuretoo
 
 (`setuptools<81` is needed because Woodwork still imports `pkg_resources`.)
 
+Times compare only on one machine, and a results file records one
+environment. The published DFS comparison therefore runs `dfs_lightgbm` and
+`sklink_featurizer_lightgbm` together in that environment and writes them to
+`benchmarks/results/featuretools/`, which the benchmarks page shows as its
+own boards:
+
+```shell
+uv run --no-project --with-editable . --with "pandas>=2.2,<3" --with "featuretools>=1.31" --with "setuptools<81" --with pyarrow --with psutil --with optuna --with lightgbm --with relbench python -m benchmarks.run rel-f1 --task driver-top3 --methods dfs_lightgbm sklink_featurizer_lightgbm --budget-seconds 120 --out benchmarks/results/featuretools
+```
+
 ## Get the data
 
 Data is never redistributed by this repository. Loaders read from a cache

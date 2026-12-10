@@ -1,0 +1,261 @@
+{
+  "dataset": {
+    "display_name": "RelBench rel-f1 (Formula 1)",
+    "license": "See the RelBench dataset page (license of the original source)",
+    "n_entities": 826,
+    "n_samples": 8712,
+    "name": "rel-f1",
+    "source": "Robinson, J. et al. (2024). RelBench: A Benchmark for Deep Learning on Relational Databases. NeurIPS Datasets and Benchmarks. https://relbench.stanford.edu",
+    "tables": [
+      {
+        "columns": 7,
+        "name": "races",
+        "rows": 820
+      },
+      {
+        "columns": 7,
+        "name": "qualifying",
+        "rows": 4082
+      },
+      {
+        "columns": 7,
+        "name": "constructor_standings",
+        "rows": 10170
+      },
+      {
+        "columns": 7,
+        "name": "standings",
+        "rows": 28115
+      },
+      {
+        "columns": 4,
+        "name": "constructors",
+        "rows": 211
+      },
+      {
+        "columns": 3,
+        "name": "drivers",
+        "rows": 857
+      },
+      {
+        "columns": 5,
+        "name": "constructor_results",
+        "rows": 9408
+      },
+      {
+        "columns": 8,
+        "name": "circuits",
+        "rows": 77
+      },
+      {
+        "columns": 15,
+        "name": "results",
+        "rows": 20323
+      }
+    ],
+    "task": "driver-position",
+    "url": "https://relbench.stanford.edu/datasets/rel-f1/"
+  },
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel (12 logical cores)",
+    "date": "2026-12-10T00:49:40+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "sklink_version": "0.2.1.dev20+gf67f0103d"
+  },
+  "format_version": 1,
+  "metric": {
+    "higher_is_better": false,
+    "name": "mae"
+  },
+  "protocol": {
+    "n_splits": 1,
+    "notes": [
+      "Rule 2: every learned statistic (category vocabularies, DFS interesting values, sklink catalogs and thresholds, GBDT encoders) is fitted on the training rows of each split only.",
+      "GBDT tuning: optuna-tpe, 30 trials per split, budget 120.0s, first trial = defaults. The search is nested in each outer split on an inner validation split (20% of the training rows, or the official validation table), which also early-stops boosting; the best configuration is refitted on the whole training split with the number of rounds found.",
+      "Times are means per split of the whole pipeline (features + model), n_jobs=-1; fit_seconds excludes the search. peak_memory_mb: psutil-rss peak over fit and predict above the start of the split (a lower bound), the maximum over splits.",
+      "Every method uses the same splits; params.splits_digest fingerprints their rows and labels.",
+      "Refit regime: the final model is fitted on the official train table only, as in RelBench's own baselines.",
+      "RelBench: official train/val/test tables; models are tuned and early stopped on val, refitted as the refit regime note says and scored on test.",
+      "RelBench: rows are visible when their timestamp is strictly before the sample's cutoff (sklink's rule), for every method.",
+      "RelBench: names of the entity (spellings of its key) left out for every method: drivers.driverRef, drivers.code, drivers.forename, drivers.surname.",
+      "Featuretools comparison: dfs_lightgbm and sklink_featurizer_lightgbm ran one after the other in one environment (scikit-link main f67f010, pandas 2.3.3, Featuretools 1.31.0, Woodwork 0.31.0, LightGBM 4.7.0, Optuna 5.1.0, scikit-learn 1.10.0, RelBench 3.1.0) on a 16 GB desktop shared with other work, so their times and memory compare with each other and not with other files. The splits are those of benchmarks/results/rel-f1__<task>.json (same params.splits_digest); because the search is time-limited, sklink_featurizer_lightgbm scores differ slightly from that file, which ran on another machine. Search times exceed the 120 s budget because they include computing the features."
+    ],
+    "seeds": 5,
+    "split": "official"
+  },
+  "results": [
+    {
+      "family": "dfs+gbdt",
+      "fit_seconds": 117.674,
+      "label": "Featuretools DFS + LightGBM",
+      "method": "dfs_lightgbm",
+      "n_features": 183,
+      "params": {
+        "feature_params": {},
+        "features": "dfs",
+        "fixed_learner_params": {},
+        "learner": "lightgbm",
+        "n_jobs": -1,
+        "search_seconds": 189.214,
+        "splits_digest": "0904fb7ab258f96be896c1d931ccb15a1411e019a9f867587e0a3593328f0c0a",
+        "tuned": [
+          {
+            "colsample_bytree": 0.23272947281090448,
+            "learning_rate": 0.13294052249346827,
+            "min_child_samples": 60,
+            "n_estimators": 34,
+            "num_leaves": 14,
+            "reg_alpha": 2.7746599112363223e-08,
+            "reg_lambda": 7.464995787101924e-08,
+            "subsample": 0.8750102965242247
+          },
+          {
+            "colsample_bytree": 0.2603717390305894,
+            "learning_rate": 0.09372522656440868,
+            "min_child_samples": 38,
+            "n_estimators": 52,
+            "num_leaves": 20,
+            "reg_alpha": 0.0039753715195814795,
+            "reg_lambda": 0.8600926935363004,
+            "subsample": 0.9865165924952768
+          },
+          {
+            "colsample_bytree": 0.2209920092629563,
+            "learning_rate": 0.013017494279196285,
+            "min_child_samples": 247,
+            "n_estimators": 345,
+            "num_leaves": 23,
+            "reg_alpha": 0.0013963109505152824,
+            "reg_lambda": 2.0801468253818388e-06,
+            "subsample": 0.7534117937516491
+          },
+          {
+            "colsample_bytree": 0.22089429391989415,
+            "learning_rate": 0.026191723983098006,
+            "min_child_samples": 11,
+            "n_estimators": 214,
+            "num_leaves": 9,
+            "reg_alpha": 0.5362681000913051,
+            "reg_lambda": 5.650768900303503e-08,
+            "subsample": 0.7721750738181626
+          },
+          {
+            "colsample_bytree": 0.21372294818340196,
+            "learning_rate": 0.013828771823781671,
+            "min_child_samples": 31,
+            "n_estimators": 400,
+            "num_leaves": 12,
+            "reg_alpha": 5.477138402651104,
+            "reg_lambda": 0.0004873983259586735,
+            "subsample": 0.8957571087526839
+          }
+        ]
+      },
+      "peak_memory_mb": 162.1,
+      "predict_seconds": 13.336,
+      "reference": "Kanter, J. M. and Veeramachaneni, K. (2015). Deep Feature Synthesis: towards automating data science endeavors. IEEE DSAA. Featuretools default primitives plus where primitives over interesting values.",
+      "score_mean": 4.39965,
+      "score_std": 0.041722,
+      "scores": [
+        4.342485,
+        4.416708,
+        4.373208,
+        4.466327,
+        4.399522
+      ],
+      "source": "run",
+      "tuning": {
+        "budget_seconds": 120.0,
+        "n_trials": 30,
+        "tool": "optuna-tpe"
+      }
+    },
+    {
+      "family": "sklink",
+      "fit_seconds": 4.421,
+      "label": "sklink RelationalFeaturizer + LightGBM",
+      "method": "sklink_featurizer_lightgbm",
+      "n_features": 698,
+      "params": {
+        "feature_params": {},
+        "features": "sklink_featurizer",
+        "fixed_learner_params": {},
+        "learner": "lightgbm",
+        "n_jobs": -1,
+        "search_seconds": 111.658,
+        "splits_digest": "0904fb7ab258f96be896c1d931ccb15a1411e019a9f867587e0a3593328f0c0a",
+        "tuned": [
+          {
+            "colsample_bytree": 0.6266170225893817,
+            "learning_rate": 0.10825265134966451,
+            "min_child_samples": 31,
+            "n_estimators": 52,
+            "num_leaves": 14,
+            "reg_alpha": 1.1765972429716067e-08,
+            "reg_lambda": 0.0018994336366477953,
+            "subsample": 0.5470255300683063
+          },
+          {
+            "colsample_bytree": 0.835335025736617,
+            "learning_rate": 0.05054141055234563,
+            "min_child_samples": 6,
+            "n_estimators": 72,
+            "num_leaves": 33,
+            "reg_alpha": 5.14312289480718e-07,
+            "reg_lambda": 3.555106300376655,
+            "subsample": 0.9740455498685461
+          },
+          {
+            "colsample_bytree": 0.7521908180910498,
+            "learning_rate": 0.08077999473923293,
+            "min_child_samples": 6,
+            "n_estimators": 55,
+            "num_leaves": 66,
+            "reg_alpha": 0.007797519146301222,
+            "reg_lambda": 7.574912513178031e-07,
+            "subsample": 0.5724607795769783
+          },
+          {
+            "colsample_bytree": 0.40740195752597236,
+            "learning_rate": 0.07582770506193337,
+            "min_child_samples": 5,
+            "n_estimators": 43,
+            "num_leaves": 60,
+            "reg_alpha": 5.4439079487428716e-05,
+            "reg_lambda": 3.56226099777689e-06,
+            "subsample": 0.7794270439954409
+          },
+          {
+            "colsample_bytree": 0.8280454504004804,
+            "learning_rate": 0.03908538043542611,
+            "min_child_samples": 43,
+            "n_estimators": 65,
+            "num_leaves": 68,
+            "reg_alpha": 1.3072539221238906e-05,
+            "reg_lambda": 3.2642876840000657e-07,
+            "subsample": 0.8656213214338034
+          }
+        ]
+      },
+      "peak_memory_mb": 260.6,
+      "predict_seconds": 0.477,
+      "reference": "scikit-link (this repository)",
+      "score_mean": 4.045643,
+      "score_std": 0.114152,
+      "scores": [
+        4.063482,
+        3.922712,
+        4.220705,
+        4.101843,
+        3.919475
+      ],
+      "source": "run",
+      "tuning": {
+        "budget_seconds": 120.0,
+        "n_trials": 30,
+        "tool": "optuna-tpe"
+      }
+    }
+  ]
+}

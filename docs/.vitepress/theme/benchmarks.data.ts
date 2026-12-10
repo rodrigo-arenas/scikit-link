@@ -1,7 +1,7 @@
 // Benchmark results produced by `benchmarks/` at the root of the repository,
 // one JSON file per dataset and task (format_version 1). The page shows an
 // empty state until results exist; numbers are never written by hand.
-import { readFileSync } from 'node:fs'
+import { readBenchmarks } from './readBenchmarks'
 
 export interface BenchmarkResult {
   method: string
@@ -41,10 +41,5 @@ export { data }
 
 export default {
   watch: ['../../../benchmarks/results/*.json'],
-  load(files: string[]): Benchmark[] {
-    return files
-      .map((file) => JSON.parse(readFileSync(file, 'utf8')) as Benchmark)
-      .filter((b) => b.format_version === 1)
-      .sort((a, b) => (a.dataset.display_name ?? a.dataset.name).localeCompare(b.dataset.display_name ?? b.dataset.name))
-  },
+  load: readBenchmarks,
 }
