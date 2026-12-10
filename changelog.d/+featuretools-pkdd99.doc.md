@@ -1,0 +1,1 @@
+Added PKDD'99 loan default to the measured Featuretools comparison: on the same cross-validation splits, `RelationalFeaturizer` and Featuretools DFS scored close (ROC AUC 0.927 and 0.916), and the scikit-link pipeline fitted in 0.6 seconds against 3.5 minutes.

@@ -37,26 +37,41 @@ Both facts were checked on 2026-12-09 with the GitHub and pypistats APIs.
 The benchmark harness runs Featuretools Deep Feature Synthesis (depth 2,
 default primitives, `where` over the five most frequent values) and
 `RelationalFeaturizer` with its defaults. Both feed the same LightGBM search
-on RelBench's official rel-f1 splits, with five seeds. Both ran on one
-machine, so the fit times and memory below compare with each other. Times
+on RelBench's official rel-f1 splits and on five-fold cross-validation of
+PKDD'99 loan default, with five seeds each. Both ran on one machine, so the
+fit times and memory below compare with each other. Times
 include feature computation. Memory is the peak resident memory over the fit
 and the prediction, above its level at the start of each split; it is a lower
 bound.
 
 <BenchmarkBoard :boards="featuretools" resources />
 
-On all three tasks, `RelationalFeaturizer` scores better: ROC AUC 0.882
+On all three rel-f1 tasks, `RelationalFeaturizer` scores better: ROC AUC 0.882
 against 0.792 on driver-top3 and 0.716 against 0.682 on driver-dnf, and a
 mean absolute error of 4.046 against 4.400 on driver-position. Its pipeline
 fitted in 7.4, 7.6 and 4.4 seconds, against 37 seconds, 3.5 minutes and 2.0
 minutes for DFS. The DFS fit time includes building its `EntitySet` (about
 0.4 s on these tables), while scikit-link's `Database` (about 0.3 s) is
 built once before the timer; counting both the same way changes the
-driver-top3 ratio from 5.1 to about 4.8 times. DFS builds fewer features
-(183 against about 700) and its peak memory is 1.6 to 2.5 times lower. Open **How
-this run was made** under each board for the versions, the hardware and the
-protocol. PKDD'99 and Home Credit are not in this comparison yet: their data
-needs a database login or a Kaggle account.
+driver-top3 ratio from 5.1 to about 4.8 times. On rel-f1, DFS builds fewer
+features (183 against about 700) and its peak memory is 1.6 to 2.5 times lower.
+
+On PKDD'99 loan default (682 loans, about one million transactions), the
+scores are close: ROC AUC 0.927 for `RelationalFeaturizer` against 0.916 for
+DFS, a gap smaller than the spread between folds (standard deviation 0.045
+and 0.043). scikit-link scored higher on 16 of the 25 splits and DFS on the
+other 9. The cost differs more: the scikit-link pipeline fitted in 0.6
+seconds and predicted in 0.1 seconds, against 3.5 minutes and 59 seconds
+for DFS. The DFS fit includes building its `EntitySet` (about 3 s), while
+scikit-link's `Database` (about 4 s) is built before the timer; counted the
+same way, the fit takes about 4.6 seconds against 3.5 minutes. DFS again builds fewer features (182
+against 276), but here its peak memory is higher (216 MB against 9 MB). The
+hand-written aggregations of the [benchmarks page](../benchmarks) score
+0.934 with LightGBM on the same splits, above both.
+
+Open **How this run was made** under each board for the versions, the
+hardware and the protocol. Home Credit is not in this comparison yet: its
+data needs a Kaggle account.
 
 ## Side by side
 
