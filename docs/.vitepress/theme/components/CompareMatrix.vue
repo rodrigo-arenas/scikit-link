@@ -6,6 +6,7 @@ const rows: { label: string; cells: Cell[] }[] = [
   { label: 'Learns conditions inside aggregations', cells: ['yes', 'no', 'no', 'no'] },
   { label: 'Native relational trees and forests', cells: ['yes', 'no', 'no', 'no'] },
   { label: 'Windows and macOS without Docker', cells: ['yes', 'yes', 'no', 'yes'] },
+  { label: 'Maintained (not archived) on 2026-12-09', cells: ['yes', 'no', 'yes', 'yes'] },
 ]
 const text: Record<string, string> = { yes: 'Yes', no: 'No', partial: 'Partial' }
 </script>

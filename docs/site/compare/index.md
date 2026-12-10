@@ -28,10 +28,16 @@ to try it.
 | Learns conditions inside aggregations | Yes | No | No | No |
 | Native relational trees and forests | Yes | No | No | No |
 | Windows and macOS without Docker | Yes | Yes | No | Yes |
+| Maintained (not archived) on 2026-12-09 | Yes | No | Yes | Yes |
 
 </llm-only>
 
 ## Featuretools
+
+Featuretools is no longer maintained: its repository was archived after a
+notice committed on 2026-12-08, and its last release, 1.31.0, dates from
+2024-05-14. The [Featuretools comparison](./featuretools#maintenance) cites
+the sources and shows DFS and scikit-link measured on the same splits.
 
 Featuretools uses Deep Feature Synthesis to compose aggregations and
 transformations as it follows relationships. It provides a catalog of
