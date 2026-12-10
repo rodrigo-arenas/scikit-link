@@ -1,8 +1,12 @@
 ---
 title: "A Featuretools alternative for scikit-learn pipelines"
-description: "scikit-link as a Featuretools alternative: relational features fitted in each cross-validation fold, learned conditions, and models that read related tables."
+description: "Featuretools is no longer maintained. scikit-link computes relational features in each cross-validation fold, measured against DFS on the same splits."
 date: 2026-11-28
 ---
+
+<script setup>
+import { data as featuretools } from '../../.vitepress/theme/featuretools.data'
+</script>
 
 # A Featuretools alternative for scikit-learn
 
@@ -17,6 +21,42 @@ transformations stacked along the relationships of an `EntitySet`. scikit-link
 keeps that idea and changes where it runs: inside the estimator, so that
 `Pipeline`, `GridSearchCV` and `cross_val_score` handle it like any other
 step.
+
+## Featuretools is no longer maintained {#maintenance}
+
+The [alteryx/featuretools](https://github.com/alteryx/featuretools)
+repository was archived after a "no longer maintained" notice was committed
+on 2026-12-08. Its last release, 1.31.0, came out on 2024-05-14, and it
+does not run with pandas 3: with pandas 3.1.2, `EntitySet.add_dataframe`
+raises a Woodwork error. The package still had 127,758 downloads in the
+month before the notice ([pypistats](https://pypistats.org/packages/featuretools)).
+Both facts were checked on 2026-12-09 with the GitHub and pypistats APIs.
+
+## Measured on the same splits {#benchmark}
+
+The benchmark harness runs Featuretools Deep Feature Synthesis (depth 2,
+default primitives, `where` over the five most frequent values) and
+`RelationalFeaturizer` with its defaults. Both feed the same LightGBM search
+on RelBench's official rel-f1 splits, with five seeds. Both ran on one
+machine, so the fit times and memory below compare with each other. Times
+include feature computation. Memory is the peak resident memory over the fit
+and the prediction, above its level at the start of each split; it is a lower
+bound.
+
+<BenchmarkBoard :boards="featuretools" resources />
+
+On all three tasks, `RelationalFeaturizer` scores better: ROC AUC 0.882
+against 0.792 on driver-top3 and 0.716 against 0.682 on driver-dnf, and a
+mean absolute error of 4.046 against 4.400 on driver-position. Its pipeline
+fitted in 7.4, 7.6 and 4.4 seconds, against 37 seconds, 3.5 minutes and 2.0
+minutes for DFS. The DFS fit time includes building its `EntitySet` (about
+0.4 s on these tables), while scikit-link's `Database` (about 0.3 s) is
+built once before the timer; counting both the same way changes the
+driver-top3 ratio from 5.1 to about 4.8 times. DFS builds fewer features
+(183 against about 700) and its peak memory is 1.6 to 2.5 times lower. Open **How
+this run was made** under each board for the versions, the hardware and the
+protocol. PKDD'99 and Home Credit are not in this comparison yet: their data
+needs a database login or a Kaggle account.
 
 ## Side by side
 

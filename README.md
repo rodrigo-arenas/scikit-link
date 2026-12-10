@@ -21,6 +21,13 @@ one entity key per row in `X`, describe the tables and their keys in a
 `Database`, and fit estimators that follow the keys inside ordinary
 scikit-learn pipelines and cross-validation.
 
+**Coming from Featuretools?** Its repository was archived after a "no longer
+maintained" notice committed on 2026-12-08. On RelBench rel-f1 driver-top3, with the same splits and the same
+LightGBM search, `RelationalFeaturizer` scored 0.882 ROC AUC against 0.792 for
+Featuretools DFS, and fitted in 7.4 seconds against 37
+([measured comparison](https://scikit-link.rodrigo-arenas.com/compare/featuretools#benchmark),
+[migration guide](https://scikit-link.rodrigo-arenas.com/stable/guides/migrate-from-featuretools)).
+
 <p align="center">
   <a href="https://scikit-link.rodrigo-arenas.com/stable/getting-started/quickstart">
     <picture>
@@ -214,12 +221,30 @@ in the [plotting reference](https://scikit-link.rodrigo-arenas.com/stable/api/sk
 | Learns conditions inside aggregations | Yes | No | No | No |
 | Native trees, forests and gradient boosting on related tables | Yes | No | No | No |
 | Install on Windows and macOS without Docker | Yes | Yes | No | Yes |
+| Latest PyPI release, checked 2026-12-09 | 2026-11-30 | 2024-05-14 (archived) | 2025-05-16 | 2026-11-24 |
 
 skrub and scikit-link are meant to work together. The
 [comparison page](https://scikit-link.rodrigo-arenas.com/compare/) explains when
 to use each one, and the [benchmarks](https://scikit-link.rodrigo-arenas.com/benchmarks)
 compare scikit-link with gradient boosting on hand-built features, on the same
 splits and tuning budget.
+
+## When not to use scikit-link
+
+- **Your data is already one row per sample.** Use scikit-learn directly;
+  scikit-link adds nothing.
+- **You know the one join and aggregation you need.** `pandas` `groupby` and
+  `merge`, or skrub's `AggJoiner`, are simpler.
+- **You need the best possible score.** On seven of the eight RelBench tasks
+  in the benchmarks, the published RelGNN graph neural network scores higher
+  than scikit-link's best run; the exception is rel-f1 driver-top3. On
+  rel-trial study-outcome, LightGBM on the entity table alone also beats
+  scikit-link's features (0.713 against 0.693 ROC AUC). See the
+  [benchmarks](https://scikit-link.rodrigo-arenas.com/benchmarks).
+- **Your tables are too large to read into Python.** Compute aggregates in
+  your database first; scikit-link reads the tables you pass to it and does
+  not manage databases.
+- **You need a stable API today.** scikit-link is alpha (0.x); pin the version.
 
 ## Contribute
 
