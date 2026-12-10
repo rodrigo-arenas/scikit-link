@@ -220,24 +220,39 @@ Both facts were checked on 2026-12-09 with the GitHub and pypistats APIs.
 The benchmark harness runs Featuretools Deep Feature Synthesis (depth 2,
 default primitives, `where` over the five most frequent values) and
 `RelationalFeaturizer` with its defaults. Both feed the same LightGBM search
-on RelBench's official rel-f1 splits, with five seeds. Both ran on one
-machine, so the fit times and memory below compare with each other. Times
+on RelBench's official rel-f1 splits and on five-fold cross-validation of
+PKDD'99 loan default, with five seeds each. Both ran on one machine, so the
+fit times and memory below compare with each other. Times
 include feature computation. Memory is the peak resident memory over the fit
 and the prediction, above its level at the start of each split; it is a lower
 bound.
 
-On all three tasks, `RelationalFeaturizer` scores better: ROC AUC 0.882
+On all three rel-f1 tasks, `RelationalFeaturizer` scores better: ROC AUC 0.882
 against 0.792 on driver-top3 and 0.716 against 0.682 on driver-dnf, and a
 mean absolute error of 4.046 against 4.400 on driver-position. Its pipeline
 fitted in 7.4, 7.6 and 4.4 seconds, against 37 seconds, 3.5 minutes and 2.0
 minutes for DFS. The DFS fit time includes building its `EntitySet` (about
 0.4 s on these tables), while scikit-link's `Database` (about 0.3 s) is
 built once before the timer; counting both the same way changes the
-driver-top3 ratio from 5.1 to about 4.8 times. DFS builds fewer features
-(183 against about 700) and its peak memory is 1.6 to 2.5 times lower. Open **How
-this run was made** under each board for the versions, the hardware and the
-protocol. PKDD'99 and Home Credit are not in this comparison yet: their data
-needs a database login or a Kaggle account.
+driver-top3 ratio from 5.1 to about 4.8 times. On rel-f1, DFS builds fewer
+features (183 against about 700) and its peak memory is 1.6 to 2.5 times lower.
+
+On PKDD'99 loan default (682 loans, about one million transactions), the
+scores are close: ROC AUC 0.927 for `RelationalFeaturizer` against 0.916 for
+DFS, a gap smaller than the spread between folds (standard deviation 0.045
+and 0.043). scikit-link scored higher on 16 of the 25 splits and DFS on the
+other 9. The cost differs more: the scikit-link pipeline fitted in 0.6
+seconds and predicted in 0.1 seconds, against 3.5 minutes and 59 seconds
+for DFS. The DFS fit includes building its `EntitySet` (about 3 s), while
+scikit-link's `Database` (about 4 s) is built before the timer; counted the
+same way, the fit takes about 4.6 seconds against 3.5 minutes. DFS again builds fewer features (182
+against 276), but here its peak memory is higher (216 MB against 9 MB). The
+hand-written aggregations of the [benchmarks page](../benchmarks) score
+0.934 with LightGBM on the same splits, above both.
+
+Open **How this run was made** under each board for the versions, the
+hardware and the protocol. Home Credit is not in this comparison yet: its
+data needs a Kaggle account.
 
 ## Side by side
 
@@ -332,9 +347,9 @@ These boards compare Featuretools DFS with `RelationalFeaturizer`, both
 followed by the same LightGBM search. The two methods ran one after the
 other on one machine, so their fit times, peak memory and feature counts
 compare, except that the DFS fit time includes building its `EntitySet`
-(about 0.4 s) while scikit-link's `Database` (about 0.3 s) is built before
-the timer. Their result files are in `benchmarks/results/featuretools/`;
-scikit-link scores can differ slightly from the boards above, which ran on
+(about 0.4 s on rel-f1 and 3 s on PKDD'99) while scikit-link's `Database`
+(about 0.3 s and 4 s) is built before the timer. Their result files are in
+`benchmarks/results/featuretools/`; scikit-link scores can differ slightly from the boards above, which ran on
 another machine with the same time-limited search.
 
 ## Published RelBench reference scores {#current-published-results-on-relbench}
@@ -355,7 +370,7 @@ the KumoRFM-2 paper](https://arxiv.org/html/2604.12596).
 |---|---|
 | Entity table + GBDT | Uses the main table as a baseline for measuring the value of related tables |
 | Manual features + GBDT | Uses task-specific aggregations based on public solutions and published recipes, where available |
-| Deep Feature Synthesis + GBDT | Depth-2 Featuretools features in the `dfs_*` methods, [published above](#featuretools) for rel-f1. They require a separate pandas 2 environment. See the [DFS setup](https://github.com/rodrigo-arenas/scikit-link/tree/main/benchmarks#dfs-featuretools) |
+| Deep Feature Synthesis + GBDT | Depth-2 Featuretools features in the `dfs_*` methods, [published above](#featuretools) for rel-f1 and PKDD'99. They require a separate pandas 2 environment. See the [DFS setup](https://github.com/rodrigo-arenas/scikit-link/tree/main/benchmarks#dfs-featuretools) |
 | AutoML (planned) | AutoGluon Tabular on the manual features, and TabPFN on small datasets |
 | Simple baseline | A constant prediction, such as the median of the training labels for a regression task |
 | Published results | Scores reported by papers and leaderboards on the same official RelBench splits, marked *reported* and not run by us |
