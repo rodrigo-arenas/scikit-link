@@ -21,6 +21,13 @@ one entity key per row in `X`, describe the tables and their keys in a
 `Database`, and fit estimators that follow the keys inside ordinary
 scikit-learn pipelines and cross-validation.
 
+**Coming from Featuretools?** Featuretools was archived as no longer maintained on
+2026-12-08. On RelBench rel-f1 driver-top3, with the same splits and the same
+LightGBM search, `RelationalFeaturizer` scored 0.882 ROC AUC against 0.792 for
+Featuretools DFS and fitted 5 times faster
+([measured comparison](https://scikit-link.rodrigo-arenas.com/compare/featuretools#benchmark),
+[migration guide](https://scikit-link.rodrigo-arenas.com/stable/guides/migrate-from-featuretools)).
+
 <p align="center">
   <a href="https://scikit-link.rodrigo-arenas.com/stable/getting-started/quickstart">
     <picture>
@@ -214,12 +221,28 @@ in the [plotting reference](https://scikit-link.rodrigo-arenas.com/stable/api/sk
 | Learns conditions inside aggregations | Yes | No | No | No |
 | Native trees, forests and gradient boosting on related tables | Yes | No | No | No |
 | Install on Windows and macOS without Docker | Yes | Yes | No | Yes |
+| Maintained (not archived) on 2026-12-09 | Yes | No | Yes | Yes |
 
 skrub and scikit-link are meant to work together. The
 [comparison page](https://scikit-link.rodrigo-arenas.com/compare/) explains when
 to use each one, and the [benchmarks](https://scikit-link.rodrigo-arenas.com/benchmarks)
 compare scikit-link with gradient boosting on hand-built features, on the same
 splits and tuning budget.
+
+## When not to use scikit-link
+
+- **Your data is already one row per sample.** Use scikit-learn directly;
+  scikit-link adds nothing.
+- **You know the one join and aggregation you need.** `pandas` `groupby` and
+  `merge`, or skrub's `AggJoiner`, are simpler.
+- **You need the best possible score on every task.** Graph neural networks
+  score higher on several RelBench tasks, and on rel-trial study-outcome the
+  entity table alone beats scikit-link's features (0.713 against 0.693 ROC AUC);
+  see the [benchmarks](https://scikit-link.rodrigo-arenas.com/benchmarks).
+- **Your tables are too large to read into Python.** Compute aggregates in
+  your database first; scikit-link reads the tables you pass to it and does
+  not manage databases.
+- **You need a stable API today.** scikit-link is alpha (0.x); pin the version.
 
 ## Contribute
 
