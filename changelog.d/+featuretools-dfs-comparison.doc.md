@@ -1,0 +1,1 @@
+Published Featuretools Deep Feature Synthesis against `RelationalFeaturizer` on three RelBench rel-f1 tasks, measured on the same splits and machine, and noted on the comparison pages, the migration guide and the README that Featuretools is archived.
