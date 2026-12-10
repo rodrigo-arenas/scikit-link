@@ -21,8 +21,8 @@ one entity key per row in `X`, describe the tables and their keys in a
 `Database`, and fit estimators that follow the keys inside ordinary
 scikit-learn pipelines and cross-validation.
 
-**Coming from Featuretools?** Featuretools was archived as no longer maintained on
-2026-12-08. On RelBench rel-f1 driver-top3, with the same splits and the same
+**Coming from Featuretools?** Its repository was archived after a "no longer
+maintained" notice committed on 2026-12-08. On RelBench rel-f1 driver-top3, with the same splits and the same
 LightGBM search, `RelationalFeaturizer` scored 0.882 ROC AUC against 0.792 for
 Featuretools DFS, and fitted in 7.4 seconds against 37
 ([measured comparison](https://scikit-link.rodrigo-arenas.com/compare/featuretools#benchmark),
@@ -235,10 +235,12 @@ splits and tuning budget.
   scikit-link adds nothing.
 - **You know the one join and aggregation you need.** `pandas` `groupby` and
   `merge`, or skrub's `AggJoiner`, are simpler.
-- **You need the best possible score on every task.** Graph neural networks
-  score higher on several RelBench tasks, and on rel-trial study-outcome the
-  entity table alone beats scikit-link's features (0.713 against 0.693 ROC AUC);
-  see the [benchmarks](https://scikit-link.rodrigo-arenas.com/benchmarks).
+- **You need the best possible score.** On seven of the eight RelBench tasks
+  in the benchmarks, the published RelGNN graph neural network scores higher
+  than scikit-link's best run; the exception is rel-f1 driver-top3. On
+  rel-trial study-outcome, LightGBM on the entity table alone also beats
+  scikit-link's features (0.713 against 0.693 ROC AUC). See the
+  [benchmarks](https://scikit-link.rodrigo-arenas.com/benchmarks).
 - **Your tables are too large to read into Python.** Compute aggregates in
   your database first; scikit-link reads the tables you pass to it and does
   not manage databases.
