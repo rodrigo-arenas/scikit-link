@@ -29,11 +29,12 @@ Featuretools DFS, and fitted in 7.4 seconds against 37
 [migration guide](https://scikit-link.rodrigo-arenas.com/stable/guides/migrate-from-featuretools)).
 
 <p align="center">
-  <a href="https://scikit-link.rodrigo-arenas.com/stable/getting-started/quickstart">
+  <a href="https://scikit-link.rodrigo-arenas.com/videos/scikit-link.mp4">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rodrigo-arenas/scikit-link/main/docs/content/public/brand/scikit-link-demo-dark.gif">
-      <img src="https://raw.githubusercontent.com/rodrigo-arenas/scikit-link/main/docs/content/public/brand/scikit-link-demo-light.gif" width="100%" alt="Animation with real output from the quickstart data: the tables and keys of a shop database; a relational decision tree whose splits read the orders, order items and products tables; customer 4 following its path to class 1; a random forest whose trees learn different relational splits and where 93 of 100 trees vote class 1 for that customer; gradient boosting adding trees one after another, with expression importances that recover the two conditions behind the label; and pip install scikit-link.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/rodrigo-arenas/scikit-link/main/docs/site/public/videos/scikit-link.jpg">
+      <img src="https://raw.githubusercontent.com/rodrigo-arenas/scikit-link/main/docs/site/public/videos/scikit-link.gif" width="100%" alt="Moving the cutoff past May 22 adds a third order to customer 4’s history. Total spend rises from $120 to $246.">
     </picture>
+    Watch RelationalFeaturizer build 22 features per customer from four tables (32 seconds)
   </a>
 </p>
 
