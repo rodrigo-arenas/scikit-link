@@ -226,6 +226,8 @@ ENGINE_EXPRESSIONS = [
     "quantile(orders.amount, q=0.9)",
     "quantile(orders.order_items.quantity, q=0.25)",
     "quantile(orders.order_items.products.price, q=1.0)",
+    "skew(orders.amount)",
+    "skew(orders.order_items.quantity)",
     "entropy(orders.channel)",
     "entropy(orders.order_items.products.category)",
     "proportion(orders[channel == 'web'])",
