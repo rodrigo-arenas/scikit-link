@@ -80,9 +80,11 @@ def validate_expression(
             raise SchemaError(f"Primitive {primitive.name!r} needs a column.")
         column = table.column(expression.column)
         if column.semantic_type not in primitive.input_types:
+            accepted = ", ".join(sorted(primitive.input_types))
             raise SchemaError(
                 f"Primitive {primitive.name!r} does not accept column "
                 f"{table.name}.{column.name} of type {column.semantic_type}."
+                f" Accepted types: {accepted}."
             )
     elif expression.column is not None:
         raise SchemaError(

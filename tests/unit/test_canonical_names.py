@@ -293,7 +293,16 @@ def test_parser_reports_the_error_position(text, position, message):
     [
         ("mean(orders.ghost)", "has no column 'ghost'"),
         ("count(products)", "No relationship leads from table 'customers'"),
-        ("mean(orders.customer_id)", "does not accept column orders.customer_id"),
+        (
+            "mean(orders.customer_id)",
+            "Primitive 'mean' does not accept column orders.customer_id of type id. "
+            "Accepted types: boolean, numeric.",
+        ),
+        (
+            "any(orders.amount)",
+            "Primitive 'any' does not accept column orders.amount of type numeric. "
+            "Accepted types: boolean.",
+        ),
         ("median(orders)", "needs a path and a column"),
         ("mean(orders.amount|30d)", "needs a time column on 'orders'"),
         ("quantile(orders.amount)", "needs parameters ['q']"),
