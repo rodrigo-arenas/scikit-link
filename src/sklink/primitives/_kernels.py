@@ -199,6 +199,36 @@ def _std(
     return out, missing
 
 
+def _skew(
+    group: np.ndarray,
+    values: np.ndarray,
+    n: int,
+    params: Mapping[str, Any],
+    ctx: KernelContext,
+) -> Result:
+    """Return the adjusted sample skewness, as ``scipy.stats.skew(..., bias=False)``."""
+    count = _counts(group, n)
+    out = np.full(n, np.nan)
+    if group.size == 0:
+        return out, np.ones(n, dtype=bool)
+    starts, _ = _segments(group, n)
+    lengths = np.diff(np.append(starts, group.size))
+    # Local coordinates: subtract each group's first value, then its mean,
+    # so a large shared offset does not cost precision.
+    centered = np.repeat(values[starts], lengths)
+    np.subtract(values, centered, out=centered)
+    safe = np.where(count > 0, count, 1.0)
+    centered -= (np.bincount(group, weights=centered, minlength=n) / safe)[group]
+    m2 = np.bincount(group, weights=centered**2, minlength=n) / safe
+    m3 = np.bincount(group, weights=centered**3, minlength=n) / safe
+    # Fewer than 3 rows, or no spread at all, has no defined skewness.
+    defined = (count >= 3) & (m2 > 0)
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        adjust = np.sqrt(count * (count - 1.0)) / np.maximum(count - 2.0, 1.0)
+        out[defined] = adjust[defined] * m3[defined] / m2[defined] ** 1.5
+    return out, ~defined
+
+
 def _sorted_by_group_value(
     group: np.ndarray, values: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -469,6 +499,7 @@ _BUILTINS: list[tuple[Primitive, Any]] = [
     (Primitive("max", _NUM, "numeric", "missing", False), _max),
     (Primitive("std", _NUM, "numeric", "missing", False), _std),
     (Primitive("median", _NUM, "numeric", "missing", False), _median),
+    (Primitive("skew", _NUM, "numeric", "missing", False), _skew),
     (
         Primitive("quantile", _NUM, "numeric", "missing", False, params=("q",)),
         _quantile,

@@ -22,7 +22,7 @@ print("categorical columns get", default_primitives("categorical"))
 
 <!-- output -->
 ```text
-['all', 'any', 'count', 'entropy', 'exists', 'first', 'last', 'max', 'mean', 'median', 'min', 'mode', 'nunique', 'proportion', 'quantile', 'std', 'sum', 'time_since_first', 'time_since_last', 'trend']
+['all', 'any', 'count', 'entropy', 'exists', 'first', 'last', 'max', 'mean', 'median', 'min', 'mode', 'nunique', 'proportion', 'quantile', 'skew', 'std', 'sum', 'time_since_first', 'time_since_last', 'trend']
 numeric columns get ('sum', 'mean', 'min', 'max', 'std', 'last', 'trend')
 categorical columns get ('nunique', 'mode')
 ```
@@ -48,6 +48,11 @@ magnitudes, the calculation rescales the affected group before computing
 its spread. For example, readings of `-1e308` and `1e308` give a finite
 sample standard deviation of about `1.4142e308`. When the deviation itself
 exceeds the range of `float64`, the result is positive infinity.
+
+The optional `skew` returns the adjusted sample skewness, as
+`scipy.stats.skew(..., bias=False)`. It needs at least three values with some
+spread; groups with fewer values, or identical values, return a missing result.
+Name it in the `primitives` list to use it.
 
 ## Write a kernel
 

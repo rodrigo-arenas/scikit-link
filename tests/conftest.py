@@ -279,6 +279,14 @@ class NaiveOracle:
                 return None
             mean = sum(values) / len(values)
             return math.sqrt(sum((v - mean) ** 2 for v in values) / (len(values) - 1))
+        if name == "skew":
+            count = len(values)
+            if count < 3 or all(v == values[0] for v in values):
+                return None
+            mean = sum(values) / count
+            m2 = sum((v - mean) ** 2 for v in values) / count
+            m3 = sum((v - mean) ** 3 for v in values) / count
+            return math.sqrt(count * (count - 1)) / (count - 2) * m3 / m2**1.5
         if name == "median":
             return self._quantile(values, 0.5)
         if name == "quantile":
