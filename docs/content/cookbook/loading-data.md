@@ -144,6 +144,50 @@ print(featurizer.fit_transform(X_np))
  [ 2. 50.]]
 ```
 
+## Tell missing ticket durations from zero minutes
+
+A total of zero minutes can hide three different histories. Use the customer
+IDs, primary keys and relationship from [Example tables](#example-tables),
+but give customer 1 no tickets, customer 2 a ticket with no recorded duration
+and customer 3 a ticket that took zero minutes.
+
+```python
+import numpy as np
+from sklink.feature_extraction import RelationalFeaturizer
+
+duration_ids = np.array(customers["customer_id"])
+duration_db = Database(
+    {
+        "customers": {"customer_id": duration_ids},
+        "tickets": {
+            "ticket_id": np.array([1, 2]),
+            "customer_id": np.array([2, 3]),
+            "minutes": np.array([np.nan, 0.0]),
+        },
+    },
+    primary_keys=primary_keys,
+    relationships=relationships,
+)
+duration_features = RelationalFeaturizer(
+    duration_db, entity="customers", key=0, primitives=["count", "sum", "mean"]
+)
+values_by_customer = duration_features.fit_transform(duration_ids.reshape(-1, 1))
+names = duration_features.get_feature_names_out().tolist()
+columns = ["count(tickets)", "sum(tickets.minutes)", "mean(tickets.minutes)"]
+summary = values_by_customer[:, [names.index(name) for name in columns]]
+np.testing.assert_allclose(summary, [[0, 0, np.nan], [1, 0, np.nan], [1, 0, 0]])
+```
+
+| Customer history | `count(tickets)` | `sum(tickets.minutes)` | `mean(tickets.minutes)` |
+| --- | ---: | ---: | ---: |
+| 1. No tickets | 0 | 0 | Missing |
+| 2. One ticket with missing minutes | 1 | 0 | Missing |
+| 3. One ticket with zero minutes | 1 | 0 | 0 |
+
+The count tells you whether a ticket exists. The mean stays missing
+(`NaN`) when there are no recorded durations. If you replace missing means
+with zero now, customers 2 and 3 look identical across all three features.
+
 ## From a folder of Parquet files
 
 Use the CSV recipe to create `tables` and `db` for this example. If you
