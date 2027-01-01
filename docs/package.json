@@ -14,7 +14,7 @@
     "docs:preview": "node scripts/site.mjs preview"
   },
   "devDependencies": {
-    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.1",
     "vitepress": "^1.6.4",
     "vitepress-plugin-llms": "^1.15.0"
   },
